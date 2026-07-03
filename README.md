@@ -13,7 +13,7 @@ A MERN-style healthcare appointment system for patients, doctors, and clinic adm
 |-- SETUP.md                 # Additional setup notes
 `-- README.md
 ```
-
+<h1> If you want to login to the admin then "username : admin@clinic.com" and "password: Admin@123 "</h1>
 ## Cleanup and Submission Notes
 
 The source tree should not include generated dependencies or build artifacts.
