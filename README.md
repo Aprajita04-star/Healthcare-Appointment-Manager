@@ -40,30 +40,40 @@ The root `.gitignore` already contains the required ignore rules. Before final s
 Create `backend/.env`:
 
 ```env
+# Server
 PORT=5000
+NODE_ENV=development
 CLIENT_URL=http://localhost:5173
-MONGO_URI=mongodb://127.0.0.1:27017/healthcare_appointments
-JWT_SECRET=replace-with-a-long-random-secret
+
+# Database (use local MongoDB or MongoDB Atlas)
+MONGO_URI=mongodb+srv://2k23csaiml2312523_db_user:Aprajita@healthcarecluster.njskrpd.mongodb.net/healthcare-appointment-manager?appName=healthcareCluster
+
+# Auth
+JWT_SECRET=your_development_secret_key_change_in_production
 JWT_EXPIRES_IN=7d
 
-LLM_API_KEY=replace-with-your-llm-key
+# LLM (OpenAI-compatible)
+LLM_API_KEY=sk-dummy-key-for-testing
 LLM_MODEL=gpt-4o-mini
-# Optional when using an OpenAI-compatible gateway:
-# LLM_BASE_URL=https://your-compatible-endpoint.example/v1
+LLM_BASE_URL=https://api.openai.com/v1
 
-SMTP_HOST=smtp.example.com
+# Email (SMTP via Nodemailer)
+SMTP_HOST=smtp.sendgrid.net
 SMTP_PORT=587
-SMTP_USER=replace-with-smtp-user
-SMTP_PASS=replace-with-smtp-password
-EMAIL_FROM="Clinic <no-reply@example.com>"
+SMTP_USER=apikey
+SMTP_PASS=dummy_key
+EMAIL_FROM="Clinic Care <no-reply@clinic.com>"
 
-GOOGLE_CLIENT_ID=replace-with-google-client-id
-GOOGLE_CLIENT_SECRET=replace-with-google-client-secret
+# Google Calendar (OAuth 2.0)
+GOOGLE_CLIENT_ID=dummy_id
+GOOGLE_CLIENT_SECRET=dummy_secret
 GOOGLE_REDIRECT_URI=http://localhost:5000/api/auth/google/callback
 
+# Background jobs
 REMINDER_CRON=*/15 * * * *
 EMAIL_RETRY_CRON=*/10 * * * *
 MAX_EMAIL_RETRIES=5
+
 ```
 
 Create `frontend/.env` if the frontend is served separately from the API:
